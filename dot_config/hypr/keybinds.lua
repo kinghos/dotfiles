@@ -2,7 +2,7 @@
 
 local terminal    = "kitty"
 local fileManager = "thunar"
-local menu        = "wofi --show drun"
+local menu        = "vicinae toggle"
 
 local mainMod  = "SUPER"
 local shiftMod = "SUPER + SHIFT"
@@ -12,6 +12,7 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(shiftMod .. " + M", hl.dsp.exit())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + Space", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 
@@ -22,6 +23,7 @@ for _, dir in ipairs({ "left", "right", "up", "down" }) do
 end
 
 -- Apps
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("vicinae vicinae://launch/core/search-emojis"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("firefox"))
 hl.bind(shiftMod .. " + S", hl.dsp.exec_cmd("grim -g \"$(slurp -d)\" - | wl-copy"))
 
@@ -37,7 +39,7 @@ hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
 -- Mouse drag / resize
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
-hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+hl.bind(mainMod .. "+ alt + mouse:272", hl.dsp.window.resize(), { mouse = true })
 
 -- Volume and brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { repeating = true, locked = true })

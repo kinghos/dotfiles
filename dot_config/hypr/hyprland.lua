@@ -114,7 +114,7 @@ local terminal = "kitty"
 
 local fileManager = "thunar"
 
-local menu = "wofi --show drun"
+local menu = "vicinae toggle"
 
 local laptopscreen = "eDP-1"
 
@@ -408,6 +408,12 @@ hl.window_rule({
 })
 
 hl.layer_rule({
+  match = { namespace = "vicinae" },
+  name = "vicinae-blur",
+  blur = true,
+  ignore_alpha = 0,
+})
+hl.layer_rule({
     match = {
         namespace = "bar-0",
     },
@@ -420,6 +426,8 @@ hl.layer_rule({
     },
     blur = true,
 })
+
+
 
 -- Autostart
 hl.on("hyprland.start", function()
