@@ -23,7 +23,7 @@ for _, dir in ipairs({ "left", "right", "up", "down" }) do
 end
 
 -- Apps
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("vicinae vicinae://launch/core/search-emojis"))
+hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("vicinae vicinae://launch/core/search-emojis"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("firefox"))
 hl.bind(shiftMod .. " + S", hl.dsp.exec_cmd("grim -g \"$(slurp -d)\" - | wl-copy"))
 
